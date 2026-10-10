@@ -160,8 +160,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				headPiece.rotation.y = camera.rotation.y
 				headPiece.rotation.x = camera.rotation.z
 				headPiece.rotation.x = clamp(headPiece.rotation.x, deg_to_rad(-90), deg_to_rad(90))
-				print(headPiece.rotation)
-				print(camera.rotation)
+				#print(headPiece.rotation)
+				#print(camera.rotation)
 
 			if global.funnyMode == true:
 				if event is InputEventMouseButton && event.pressed && event.button_index == 2:
