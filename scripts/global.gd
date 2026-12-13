@@ -90,3 +90,4 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	Steam.run_callbacks()
+	print("Steam.run_callbacks()")

@@ -127,7 +127,7 @@ func check_if_can_start_game():
 		noCanStartGame.emit()
 
 func connection_failed():
-	print("couldnt connect")
+	print("connection failed")
 
 func _process(_delta: float) -> void:
 	if global.currentLobby != 0:
@@ -145,6 +145,7 @@ func check_command_line() -> void:
 				join_lobby(int(these_arguments[1]))
 
 func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response: int) -> void:
+	print("_on_lobby_joined()")
 	Steam.allowP2PPacketRelay(true)
 	if !isJoining:
 		return
@@ -211,10 +212,12 @@ func _on_create_lobby_button_pressed() -> void:
 	#join_lobby(this_lobby_id)
 
 func join_lobby(this_lobby_id: int) -> void:
+	print("join_lobby()")
 	print("Attempting to join lobby %s" % this_lobby_id)
 	isJoining = true
 	global.players.clear()
 	Steam.joinLobby(this_lobby_id)
+	print("Steam.joinLobby()")
 
 @rpc("any_peer","call_local")
 func sync_global_players(players):
