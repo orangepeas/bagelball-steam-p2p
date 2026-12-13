@@ -34,8 +34,6 @@ signal receivedLobbyList
 signal canSwitchTeams
 signal noCanSwitchTeams
 
-var peer = SteamMultiplayerPeer
-
 #signal canJoinGamePartway ##too difficult and pointless to implement
 #signal noCanJoinGamePartway
 #signal getCurrentGameScene
@@ -65,6 +63,7 @@ func _ready() -> void:
 	id = Steam.getSteamID()
 
 func connected_to_server():
+	print("connected to server")
 	add_player_steam.rpc_id(int(Steam.getLobbyData(global.currentLobby, "host")), Steam.getSteamID())
 
 func add_player(steam_id, sender_id):
@@ -148,7 +147,7 @@ func _on_lobby_joined(lobby_id: int, _permissions: int, _locked: bool, response:
 	if !isJoining:
 		return
 	global.currentLobby = lobby_id
-	peer = SteamMultiplayerPeer.new()
+	var peer = SteamMultiplayerPeer.new()
 	peer.set("server_relay", true)
 	peer.create_client(Steam.getLobbyOwner(lobby_id))
 	multiplayer.multiplayer_peer = peer
@@ -179,7 +178,7 @@ func _on_lobby_created(result: int, lobby_id: int) -> void:
 	if result == Steam.Result.RESULT_OK:
 		Steam.allowP2PPacketRelay(true)
 		global.currentLobby = lobby_id
-		peer = SteamMultiplayerPeer.new()
+		var peer = SteamMultiplayerPeer.new()
 		peer.set("server_relay", true)
 		peer.create_host()
 		multiplayer.multiplayer_peer = peer
@@ -274,7 +273,7 @@ func updateLobbyBoard():
 
 func _on_pause_screen_leave_lobby_pressed() -> void:
 	Steam.leaveLobby(global.currentLobby)
-	peer.close()
+	multiplayer.multiplayer_peer.close()
 
 func _on_leave_lobby_pressed() -> void:
 	Steam.leaveLobby(global.currentLobby)
