@@ -46,7 +46,7 @@ func _ready() -> void:
 	
 	Steam.initRelayNetworkAccess()
 	Steam.lobby_match_list.connect(_on_lobby_match_list)
-	Steam.join_requested.connect(_on_lobby_join_requested)
+	##Steam.join_requested.connect(_on_lobby_join_requested)
 	Steam.lobby_chat_update.connect(_on_lobby_chat_update)
 	Steam.lobby_created.connect(_on_lobby_created)
 	Steam.lobby_joined.connect(_on_lobby_joined)
@@ -193,7 +193,6 @@ func _on_lobby_created(result: int, lobby_id: int) -> void:
 func _on_create_lobby_button_pressed() -> void:
 	global.maxPlayers = maxPlayersTemp
 	Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PUBLIC, global.maxPlayers)
-	#multiplayer.multiplayer_peer = peer
 	$"../Create Lobby".hide()
 	$"../PanelContainer".hide()
 	$"../Lobby Menu V2".show()
@@ -201,13 +200,13 @@ func _on_create_lobby_button_pressed() -> void:
 	isHostingBool = true
 	global.lobbyHostID = multiplayer.get_unique_id()
 
-func _on_lobby_join_requested(this_lobby_id: int, friend_id: int) -> void:
-	##this is for if they join off your friends list or an invite
-	var owner_name: String = Steam.getFriendPersonaName(friend_id)
-	print("Joining %s's lobby..." % owner_name)
-	global.players.clear()
-	# Attempt to join the lobby
-	join_lobby(this_lobby_id)
+#func _on_lobby_join_requested(this_lobby_id: int, friend_id: int) -> void:
+	###this is for if they join off your friends list or an invite
+	#var owner_name: String = Steam.getFriendPersonaName(friend_id)
+	#print("Joining %s's lobby..." % owner_name)
+	#global.players.clear()
+	## Attempt to join the lobby
+	#join_lobby(this_lobby_id)
 
 func join_lobby(this_lobby_id: int) -> void:
 	print("Attempting to join lobby %s" % this_lobby_id)
