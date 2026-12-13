@@ -89,9 +89,9 @@ func add_player(steam_id, sender_id):
 @rpc("any_peer","call_local")
 func add_player_steam(steam_id):
 	##this runs on the host
+	print("add_player_steam: ", steam_id)
 	add_player(steam_id, multiplayer.get_remote_sender_id())
 	updateLobbyBoard()
-	##multiplayer.get_peers()  doesn't work for some reason for the rpc_id loop
 	for player in global.players.values():
 		if player.lobbyHost == false:
 			send_updated_players.rpc_id(player.multiplayer_id, global.players)
@@ -101,6 +101,7 @@ func add_player_steam(steam_id):
 @rpc("any_peer","call_remote")
 func send_updated_players(players : Dictionary):
 	##this runs on the client
+	print("send_updated_players: ", players)
 	global.players = players
 	for player in global.players:
 		global.players[player].steam_name = Steam.getFriendPersonaName(global.players[player].steam_id)##so the friend nicknames dont get shared around
