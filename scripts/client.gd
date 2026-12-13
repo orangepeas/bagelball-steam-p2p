@@ -96,12 +96,13 @@ func add_player_steam(steam_id):
 		if player.lobbyHost == false:
 			send_updated_players.rpc_id(player.multiplayer_id, global.players)
 	check_if_can_start_game()
-	print("host multiplayer.get_peers  after: ", multiplayer.get_peers())
+	print("host multiplayer.get_peers: ", multiplayer.get_peers())
 
 @rpc("any_peer","call_remote")
 func send_updated_players(players : Dictionary):
 	##this runs on the client
 	print("send_updated_players: ", players)
+	print("client multiplayer.get_peers(): ")
 	global.players = players
 	for player in global.players:
 		global.players[player].steam_name = Steam.getFriendPersonaName(global.players[player].steam_id)##so the friend nicknames dont get shared around
