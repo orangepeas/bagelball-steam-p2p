@@ -102,7 +102,7 @@ func add_player_steam(steam_id):
 func send_updated_players(players : Dictionary):
 	##this runs on the client
 	print("send_updated_players: ", players)
-	print("client multiplayer.get_peers(): ")
+	print("client multiplayer.get_peers(): ", multiplayer.get_peers())
 	global.players = players
 	for player in global.players:
 		global.players[player].steam_name = Steam.getFriendPersonaName(global.players[player].steam_id)##so the friend nicknames dont get shared around
